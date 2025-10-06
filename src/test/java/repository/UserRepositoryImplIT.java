@@ -39,13 +39,12 @@ class UserRepositoryImplIT {
     void cleanDb() {
         List<User> users = userRepository.findAll();
         if (!users.isEmpty()) {
-            log.info("Очистка базы, найдено {} пользователей", users.size());
             users.forEach(user -> userRepository.delete(user.getId()));
         }
     }
-
+    //Метод нужен для того чтобы почта не повторялась
     private String uniqueEmail(String prefix) {
-        return prefix + "+" + System.nanoTime() + "@test.com";
+        return prefix + System.nanoTime() + "@gmail.com";
     }
 
     @Test
@@ -57,43 +56,45 @@ class UserRepositoryImplIT {
         List<User> users = userRepository.findAll();
         assertEquals(1, users.size());
         assertEquals("Ivan", users.get(0).getName());
-        log.info("Проверка findAll пройдена, пользователей в базе: {}", users.size());
+        log.info("Проверка findAll пройдена, пользователей в базе: " +users.size());
     }
 
     @Test
     void testFindById() {
-        User user = new User("Olga", uniqueEmail("olga"), 30);
+        User user = new User("Ivan", uniqueEmail("Ivan"), 25);
         userRepository.save(user);
 
         Long id = userRepository.findAll().get(0).getId();
         Optional<User> found = userRepository.findById(id);
 
         assertTrue(found.isPresent());
-        assertEquals("Olga", found.get().getName());
+        assertEquals("Ivan", found.get().getName());
         log.info("Пользователь найден по ID {}: {}", id, found.get().getName());
     }
 
     @Test
     void testUpdateUser() {
-        User user = new User("Max", uniqueEmail("max"), 22);
+        String newMail = uniqueEmail("vanek");
+        User user = new User("Ivan", uniqueEmail("Ivan"), 25);
         userRepository.save(user);
 
         User saved = userRepository.findAll().get(0);
-        saved.setName("Maxim");
-        saved.setEmail(uniqueEmail("maxim"));
-        saved.setAge(23);
+        saved.setName("vanek");
+        saved.setEmail(newMail);
+        saved.setAge(26);
         userRepository.update(saved);
 
         Optional<User> updated = userRepository.findById(saved.getId());
         assertTrue(updated.isPresent());
-        assertEquals("Maxim", updated.get().getName());
-        assertEquals(23, updated.get().getAge());
+        assertEquals("vanek", updated.get().getName());
+        assertEquals(26, updated.get().getAge());
+        assertEquals(newMail, updated.get().getEmail());
         log.info("Пользователь обновлён: {} ({}, {} лет)", saved.getName(), saved.getEmail(), saved.getAge());
     }
 
     @Test
     void testDeleteUser() {
-        User user = new User("Dima", uniqueEmail("dima"), 28);
+        User user = new User("Ivan", uniqueEmail("Ivan"), 25);
         userRepository.save(user);
 
         User saved = userRepository.findAll().get(0);
@@ -102,6 +103,6 @@ class UserRepositoryImplIT {
 
         Optional<User> found = userRepository.findById(id);
         assertTrue(found.isEmpty());
-        log.info("Пользователь удалён, ID: {}", id);
+        log.info("Пользователь удалён, ID:"+id.toString());
     }
 }

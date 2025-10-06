@@ -27,17 +27,16 @@ class UserServiceTest {
     @BeforeEach
     void init() {
         MockitoAnnotations.openMocks(this);
-        log.info("Mockito mocks инициализированы");
+        log.info("Mockito инициализирован");
     }
 
     @Test
     void testCreateUser_Success() {
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("John", "john@test.com", "30");
-        when(userRepository.existsByEmail("john@test.com")).thenReturn(false);
+        when(scanner.nextLine()).thenReturn("Ivan", "vanekport65@gmail.com", "25");
+        when(userRepository.existsByEmail("vanekport65@gmail.com")).thenReturn(false);
 
         userService.createUser(scanner);
-        log.info("Создание пользователя прошло успешно");
 
         verify(userRepository, times(1)).save(any(User.class));
     }
@@ -45,73 +44,73 @@ class UserServiceTest {
 
     @Test
     void testListUsers() {
-        when(userRepository.findAll()).thenReturn(List.of(new User("Alice", "a@a.com", 20)));
+        when(userRepository.findAll()).thenReturn(List.of(new User("Ivan", "vanekport65@gmail.com", 25)));
 
         assertDoesNotThrow(userService::listUsers);
-        log.info("Список пользователей получен");
         verify(userRepository, times(1)).findAll();
     }
 
     @Test
     void testGetUser_Found() {
-        User user = new User("Bob", "b@b.com", 25);
-        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        Long id = 2L;
+        User user = new User("Ivan", "vanekport65@gmail.com", 25);
+        when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("1");
+        when(scanner.nextLine()).thenReturn(id.toString());
 
         assertDoesNotThrow(() -> userService.getUser(scanner));
-        log.info("Пользователь найден по ID 1: {}", user.getName());
-        verify(userRepository, times(1)).findById(1L);
+        verify(userRepository, times(1)).findById(id);
     }
 
     @Test
     void testGetUser_NotFound() {
-        when(userRepository.findById(2L)).thenReturn(Optional.empty());
+        Long id = 2L;
+        when(userRepository.findById(id)).thenReturn(Optional.empty());
 
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("2");
+        when(scanner.nextLine()).thenReturn(id.toString());
 
         assertDoesNotThrow(() -> userService.getUser(scanner));
-        log.warn("Пользователь с ID 2 не найден");
-        verify(userRepository, times(1)).findById(2L);
+        log.warn("Пользователь с ID "+id.toString()+" не найден");
+        verify(userRepository, times(1)).findById(id);
     }
 
     @Test
     void testUpdateUser_Success() {
-        User user = new User("Max", "max@test.com", 22);
-        user.setId(1L);
-        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        Long id = 1L;
+        User user = new User("Ivan", "vanekport65@gmail.com", 25);
+        user.setId(id);
+        when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("1", "Maxim", "maxim@test.com", "23");
+        when(scanner.nextLine()).thenReturn(id.toString(), "Ivan", "vanekport65@gmail.com", "25");
 
         assertDoesNotThrow(() -> userService.updateUser(scanner));
-        log.info("Пользователь обновлён: {} -> {}", user.getName(), "Maxim");
         verify(userRepository, times(1)).update(any(User.class));
     }
 
     @Test
     void testDeleteUser_Success() {
-        when(userRepository.delete(1L)).thenReturn(true);
+        Long id = 1L;
+        when(userRepository.delete(id)).thenReturn(true);
 
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("1");
+        when(scanner.nextLine()).thenReturn(id.toString());
 
         assertDoesNotThrow(() -> userService.deleteUser(scanner));
-        log.info("Пользователь с ID 1 успешно удалён");
-        verify(userRepository, times(1)).delete(1L);
+        verify(userRepository, times(1)).delete(id);
     }
 
     @Test
     void testDeleteUser_NotFound() {
-        when(userRepository.delete(1L)).thenReturn(false);
+        Long id = 1L;
+        when(userRepository.delete(id)).thenReturn(false);
 
         Scanner scanner = mock(Scanner.class);
-        when(scanner.nextLine()).thenReturn("1");
+        when(scanner.nextLine()).thenReturn(id.toString());
 
         assertDoesNotThrow(() -> userService.deleteUser(scanner));
-        log.warn("Пользователь с ID 1 не найден для удаления");
-        verify(userRepository, times(1)).delete(1L);
+        verify(userRepository, times(1)).delete(id);
     }
 }
