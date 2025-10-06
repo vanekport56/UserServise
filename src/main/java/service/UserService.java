@@ -11,45 +11,40 @@ import java.util.Scanner;
 
 @Slf4j
 public class UserService {
-
     private final UserRepository userRepository;
+    private final UserValidator validator;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
+        this.validator = new UserValidator(userRepository);
     }
 
     public void createUser(Scanner scanner) {
         try {
             System.out.print("Name: ");
             String name = scanner.nextLine();
+            validator.validateName(name);
 
             String email;
             while (true) {
                 System.out.print("Email: ");
                 email = scanner.nextLine();
-
-                if (!email.contains("@")) {
-                    System.out.println("Invalid email!");
-                    log.warn("Invalid email format input: {}", email);
-                    continue;
-                }
-
-                if (userRepository.existsByEmail(email)) {
-                    System.out.println("This email is already used by another user.");
-                    log.warn("Attempted to create user with existing email: {}", email);
-                } else {
+                try {
+                    validator.validateEmail(email);
                     break;
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                    log.warn(e.getMessage());
                 }
             }
 
             Integer age = readIntegerInput(scanner, "Age: ");
+            validator.validateAge(age);
 
             User user = new User(name, email, age);
             userRepository.save(user);
-
             System.out.println("Created: " + user);
             log.info("User created: {}", user);
-
         } catch (Exception e) {
             log.error("Failed to create user", e);
             System.out.println("Failed to create user: " + e.getMessage());
@@ -90,7 +85,6 @@ public class UserService {
     public void getUser(Scanner scanner) {
         try {
             Long id = readLong(scanner, "Id: ");
-
             Optional<User> user = userRepository.findById(id);
             if (user.isPresent()) {
                 System.out.println(user.get());
@@ -109,7 +103,6 @@ public class UserService {
         try {
             Long id = readLong(scanner, "Id: ");
             Optional<User> opt = userRepository.findById(id);
-
             if (opt.isEmpty()) {
                 System.out.println("User not found.");
                 log.warn("Attempted to update user with id {} but it does not exist.", id);
@@ -120,23 +113,29 @@ public class UserService {
 
             System.out.print("New name (empty to skip): ");
             String name = scanner.nextLine();
-            if (!name.isBlank()) user.setName(name);
+            if (!name.isBlank()) {
+                validator.validateName(name);
+                user.setName(name);
+            }
 
             System.out.print("New email (empty to skip): ");
             String email = scanner.nextLine();
-            if (!email.isBlank()) user.setEmail(email);
+            if (!email.isBlank()) {
+                validator.validateEmail(email, user.getId());
+                user.setEmail(email);
+            }
 
-            String ageInput;
-            while (true) {
-                System.out.print("New age (empty to skip): ");
-                ageInput = scanner.nextLine();
-                if (ageInput.isBlank()) break;
+            System.out.print("New age (empty to skip): ");
+            String ageInput = scanner.nextLine();
+            if (!ageInput.isBlank()) {
                 try {
-                    user.setAge(Integer.parseInt(ageInput));
-                    break;
+                    Integer age = Integer.parseInt(ageInput);
+                    validator.validateAge(age);
+                    user.setAge(age);
                 } catch (NumberFormatException e) {
                     System.out.println("Error: Please enter a number for age.");
                     log.warn("Invalid age input during update: {}", ageInput);
+                    return;
                 }
             }
 
@@ -152,9 +151,7 @@ public class UserService {
     public void deleteUser(Scanner scanner) {
         try {
             Long id = readLong(scanner, "Id: ");
-
             boolean deleted = userRepository.delete(id);
-
             if (deleted) {
                 System.out.println("Deleted.");
                 log.info("User with id {} deleted.", id);
@@ -191,5 +188,4 @@ public class UserService {
         }
         return value;
     }
-
 }

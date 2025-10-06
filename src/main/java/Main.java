@@ -1,13 +1,17 @@
 import controller.UserController;
 import service.UserService;
 import repository.*;
+import until.HibernateUtil;
 
 public class Main {
     public static void main(String[] args) {
-        UserService userService = new UserService(new UserRepositoryImpl());
+        UserRepositoryImpl userRepository = new UserRepositoryImpl(HibernateUtil.getSessionFactory());
+
+        UserService userService = new UserService(userRepository);
         UserController controller = new UserController(userService);
         controller.run();
     }
 }
+
 
 
