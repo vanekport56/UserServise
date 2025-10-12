@@ -96,4 +96,35 @@ public class TestUserController {
         mockMvc.perform(delete("/api/users/1"))
                 .andExpect(status().isNoContent());
     }
+    //ниже проверка валидации
+    @Test
+    void testCreateValidationFail() throws Exception {
+        UserDto invalidUser = UserDto.builder()
+                .name("")
+                .email("я емайл")
+                .age(150)
+                .build();
+
+        mockMvc.perform(post("/api/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidUser)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors").exists());
+    }
+
+    @Test
+    void testUpdateValidationFail() throws Exception {
+        UserDto invalidUser = UserDto.builder()
+                .name(")")
+                .email("я емайл")
+                .age(-5)
+                .build();
+
+        mockMvc.perform(put("/api/users/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalidUser)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors").exists());
+    }
+
 }

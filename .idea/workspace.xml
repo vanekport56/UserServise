@@ -5,26 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e21e9fb5-339c-42c5-ad9e-684bbdab6328" name="Changes" comment=")">
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/controller/UserController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/dto/UserDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/repository/JpaUserRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/app/service/UserService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/app/controller/TestUserController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/app/exeption/GlobalExceptionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/app/UserApp.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/UserController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/app/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/UserRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/repository/UserRepositoryImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserValidator.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/until/HibernateUtil.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/repository/UserRepositoryImplIT.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/service/UserServiceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/app/controller/TestUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/app/controller/TestUserController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,6 +57,7 @@
     "Application.Main.executor": "Run",
     "Application.MainApp.executor": "Run",
     "JUnit.TestUserController.executor": "Run",
+    "JUnit.TestUserController.testCreateValidationFail.executor": "Run",
     "JUnit.UserRepositoryImplIT.executor": "Run",
     "JUnit.UserRepositoryImplIT.testDeleteUser.executor": "Run",
     "JUnit.UserRepositoryImplIT.testFindById.executor": "Run",
@@ -142,6 +126,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="TestUserController.testCreateValidationFail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="user-service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="app.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="app.controller" />
+      <option name="MAIN_CLASS_NAME" value="app.controller.TestUserController" />
+      <option name="METHOD_NAME" value="testCreateValidationFail" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="UserRepositoryImplIT.testFindById" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="user-service" />
       <extension name="coverage">
@@ -153,22 +153,6 @@
       <option name="PACKAGE_NAME" value="repository" />
       <option name="MAIN_CLASS_NAME" value="repository.UserRepositoryImplIT" />
       <option name="METHOD_NAME" value="testFindById" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserRepositoryImplIT.testSaveAndFindAll" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="user-service" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="repository.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="repository" />
-      <option name="MAIN_CLASS_NAME" value="repository.UserRepositoryImplIT" />
-      <option name="METHOD_NAME" value="testSaveAndFindAll" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -213,10 +197,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestUserController" />
+        <item itemvalue="JUnit.TestUserController.testCreateValidationFail" />
         <item itemvalue="Spring Boot.Main (1)" />
         <item itemvalue="JUnit.UserRepositoryImplIT.testUpdateUser" />
         <item itemvalue="JUnit.UserRepositoryImplIT.testFindById" />
-        <item itemvalue="JUnit.UserRepositoryImplIT.testSaveAndFindAll" />
       </list>
     </recent_temporary>
   </component>
@@ -241,7 +225,7 @@
       <workItem from="1759141522241" duration="5912000" />
       <workItem from="1759749850711" duration="8332000" />
       <workItem from="1759758329908" duration="7558000" />
-      <workItem from="1760302970220" duration="8513000" />
+      <workItem from="1760302970220" duration="9373000" />
     </task>
     <task id="LOCAL-00001" summary=")">
       <option name="closed" value="true" />
@@ -283,7 +267,23 @@
       <option name="project" value="LOCAL" />
       <updated>1759762293865</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary=")">
+      <option name="closed" value="true" />
+      <created>1760311627602</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760311627602</updated>
+    </task>
+    <task id="LOCAL-00007" summary=")">
+      <option name="closed" value="true" />
+      <created>1760311643265</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760311643265</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
