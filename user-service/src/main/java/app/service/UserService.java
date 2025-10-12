@@ -2,6 +2,8 @@ package app.service;
 
 
 import app.dto.UserDto;
+import app.kafka.UserEvent;
+import app.kafka.UserEventProducer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import app.model.User;
@@ -19,50 +21,60 @@ import java.util.List;
 public class UserService {
 
     private final JpaUserRepository userRepository;
+    private final UserEventProducer userEventProducer;
 
     public List<UserDto> getAllUsers() {
-        log.info("Fetching all users");
+        log.info("Поиск всех юзеров");
         return userRepository.findAll().stream()
                 .map(this::toDto)
                 .toList();
     }
 
     public UserDto getUserById(Long id) {
-        log.info("Fetching user with id: "+id);
+        log.info("Поиск всех юзеров с id "+ id);
         return userRepository.findById(id)
                 .map(this::toDto)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("Юзер не нейден"));
     }
 
     public UserDto createUser(UserDto dto) {
-        log.info("Creating user "+dto.getEmail());
+        log.info("Создание пользователя " +dto.getEmail());
         if (userRepository.existsByEmail(dto.getEmail())) {
-            throw new RuntimeException("Email already in use");
+            throw new RuntimeException("Почта занята");
         }
         User user = toEntity(dto);
         User saved = userRepository.save(user);
+
+
+        userEventProducer.sendUserEvent(UserEvent.fromDto(toDto(saved), "CREATED"));
+
         return toDto(saved);
     }
 
     public UserDto updateUser(Long id, UserDto dto) {
-        log.info("Updating user with id: " + id);
+        log.info("Изменение пользователя с айди "+ id);
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+
         user.setName(dto.getName());
         user.setEmail(dto.getEmail());
         user.setAge(dto.getAge());
         User updated = userRepository.save(user);
+
+        userEventProducer.sendUserEvent(UserEvent.fromDto(toDto(updated), "UPDATED"));
+
         return toDto(updated);
     }
 
     public void deleteUser(Long id) {
-        log.info("Deleting user with id:"+ id);
-        if (!userRepository.existsById(id)) {
-            throw new RuntimeException("User not found");
-        }
-        userRepository.deleteById(id);
-    }
+        log.info("Удаление полььзователя с айди"+ id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
 
+        userRepository.deleteById(id);
+
+        userEventProducer.sendUserEvent(UserEvent.fromDto(toDto(user), "DELETED"));
+    }
 
     private UserDto toDto(User user) {
         return UserDto.builder()
